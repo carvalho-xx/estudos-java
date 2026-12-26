@@ -1,6 +1,7 @@
 import model.Evento;
 import model.PedidoReserva;
 import model.PoliticaDesconto;
+import model.exceptions.QuantidadeDeIngressosInsuficienteException;
 
 import java.math.BigDecimal;
 
@@ -16,15 +17,15 @@ public class Main {
 
             System.out.println("Quantidade de ingressos: " + qtd);
             System.out.println("Nome do Evento: " + eventoA.getNome());
-            System.out.println("Quantidade de ingressos disponíveis: " + eventoA.getIngressosDisponíveis());
+            System.out.println("Quantidade de ingressos disponíveis: " + eventoA.getIngressosDisponiveis());
             System.out.println("Comprando " + qtd + " ingressos ---");
             BigDecimal valorComDesconto = reserva.comprarIngressos(qtd);
             System.out.println("Valor com desconto: " + valorComDesconto.toString());
-            System.out.println("Quantidade de ingressos disponíveis: " + eventoA.getIngressosDisponíveis());
+            System.out.println("Quantidade de ingressos disponíveis: " + eventoA.getIngressosDisponiveis());
             System.out.println("Comprando " + (qtd + 1) + " ingressos ---");
             valorComDesconto = reserva.comprarIngressos(qtd + 1);
         }
-        catch (Exception e){
+        catch (QuantidadeDeIngressosInsuficienteException e){
             System.out.println(e.getMessage());
         }
     }
