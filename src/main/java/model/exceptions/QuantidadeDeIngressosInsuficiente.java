@@ -1,7 +1,7 @@
 package model.exceptions;
 
 public class QuantidadeDeIngressosInsuficiente extends RuntimeException {
-  public QuantidadeDeIngressosInsuficiente(String message) {
-    super(message);
-  }
+    public QuantidadeDeIngressosInsuficiente() {
+            super("QUANTIDADE DE INGRESSOS DISPONÍVES INSUFICIENTE");
+    }
 }

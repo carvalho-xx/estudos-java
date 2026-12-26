@@ -1,5 +1,7 @@
 package model;
 
+import model.exceptions.QuantidadeDeIngressosInsuficiente;
+
 public class Evento {
 
     private final String nome;
@@ -24,6 +26,18 @@ public class Evento {
 
     public Integer getIngressosVendidos() {
         return ingressosVendidos;
+    }
+
+    public Integer getIngressosDisponíveis(){
+        return this.getCapacidadeTotal() - this.getIngressosVendidos();
+    }
+
+    public void reservar(int quantidade){
+        if(quantidade <= -0)
+            throw new IllegalArgumentException("QUANTIDADE DE RESERVA DEVE SER MAIOR QUE 0");
+        if(quantidade > this.getIngressosDisponíveis())
+            throw new QuantidadeDeIngressosInsuficiente();
+        this.ingressosVendidos += quantidade;
     }
 
 }
