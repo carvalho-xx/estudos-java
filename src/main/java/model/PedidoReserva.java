@@ -4,13 +4,15 @@ import java.math.BigDecimal;
 
 public class PedidoReserva {
 
-    private Evento evento;
-    private PoliticaDesconto desconto;
-    private BigDecimal precoUnitario;
+    private final Evento evento;
+    private final PoliticaDesconto desconto;
+    private final BigDecimal precoUnitario;
 
     public PedidoReserva(Evento evento, PoliticaDesconto desconto, BigDecimal precoUnitario){
-
-        if(precoUnitario.doubleValue() <= 0)
+        if(evento == null ||
+                desconto == null ||
+                precoUnitario == null ||
+                precoUnitario.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("PRECO UNITARIO DEVE SER MAIOR QUE 0");
         this.evento = evento;
         this.desconto = desconto;
