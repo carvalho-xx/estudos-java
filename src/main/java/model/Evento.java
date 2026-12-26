@@ -14,6 +14,7 @@ public class Evento {
             throw new IllegalArgumentException("NOME PRECISA SER DIFERENTE DE NULL E CAPACIDADE MAIOR QUE 0");
         this.nome = nome;
         this.capacidadeTotal = capacidadeTotal;
+        this.ingressosVendidos = 0;
     }
 
     public String getNome() {
