@@ -1,3 +1,4 @@
+import model.DescontoEstudante;
 import model.Evento;
 import model.PedidoReserva;
 import model.PoliticaDesconto;
@@ -10,7 +11,7 @@ public class Main {
     public static void main(String[] args) {
         try {
             Evento eventoA = new Evento("Expocap", 100);
-            PoliticaDesconto politicaA = new PoliticaDesconto(BigDecimal.valueOf(0.10));
+            PoliticaDesconto politicaA = new DescontoEstudante();
             PedidoReserva reserva = new PedidoReserva(eventoA, politicaA, BigDecimal.valueOf(10));
             int qtd = 50;
 
